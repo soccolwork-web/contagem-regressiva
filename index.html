@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contagem regressiva – Nathalia em Floripa</title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top, #1f2933, #0b0f14);
+      color: #e5e7eb;
+    }
+
+    .card {
+      max-width: 700px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      opacity: 0.85;
+      margin-bottom: 28px;
+      font-size: 16px;
+    }
+
+    .big {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .num {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .label {
+      font-size: 13px;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 14px;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Contagem regressiva</h1>
+
+    <div class="subtitle">
+      Faltam exatamente:
+    </div>
+
+    <div class="big" id="headline">—</div>
+
+    <div class="grid">
+      <div class="box">
+        <div class="num" id="days">—</div>
+        <div class="label">dias</div>
+      </div>
+      <div class="box">
+        <div class="num" id="hours">—</div>
+        <div class="label">horas</div>
+      </div>
+      <div class="box">
+        <div class="num" id="minutes">—</div>
+        <div class="label">minutos</div>
+      </div>
+      <div class="box">
+        <div class="num" id="seconds">—</div>
+        <div class="label">segundos</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      para a <strong>Nathalia</strong> estar em <strong>Floripa</strong> 🌊☀️
+    </div>
+  </div>
+
+  <script>
+    // Alvo: 31 de janeiro de 2026 às 07:30 (horário de São Paulo / Floripa)
+    const targetDate = new Date("2026-01-31T07:30:00-03:00");
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const headlineEl = document.getElementById("headline");
+
+    function pad(value) {
+      return String(value).padStart(2, "0");
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        headlineEl.textContent = "Ela já está em Floripa 💙";
+        daysEl.textContent = "0";
+        hoursEl.textContent = "0";
+        minutesEl.textContent = "0";
+        secondsEl.textContent = "0";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const days = Math.floor(totalHours / 24);
+
+      const hours = totalHours % 24;
+      const minutes = totalMinutes % 60;
+      const seconds = totalSeconds % 60;
+
+      headlineEl.textContent = `${days} dias, ${pad(hours)} horas, ${pad(
+        minutes
+      )} minutos e ${pad(seconds)} segundos`;
+
+      daysEl.textContent = days;
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
